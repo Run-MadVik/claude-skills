@@ -2,6 +2,9 @@
 name: use-worktrees
 description: Runs parallel Claude Code sessions in isolated git worktrees - claude --worktree, EnterWorktree/ExitWorktree, isolation worktree subagents, .worktreeinclude, cleanup and resume. Use when the user says "worktree", "claude -w", "work on two branches at once", "isolate this session", "review PR in a worktree", or sessions keep clobbering each other's files.
 argument-hint: "[task or worktree name]"
+metadata:
+  source: https://code.claude.com/docs/en/worktrees.md
+  verified: 2026-11-25
 ---
 
 # Parallel sessions with worktrees

@@ -6,7 +6,7 @@ Source: https://code.claude.com/docs/en/artifacts
 
 - `/artifacts`: list own + shared artifacts (current session first). `Enter` open/attach, `o` open, `c` copy link, `d` delete (owned, permanent).
 - `Ctrl+]`: reopen the session's latest artifact.
-- `/design [brief]`: Claude Design canvas (v2.1.265+). Export artboards as PNG/PDF.
+- `/design [brief]`: Claude Design canvas (v2.1.234+). Export artboards as PNG/PDF.
 - `/tasks`: comment watches (System tasks / Monitors).
 - `/add-dir`, `--add-dir`: let Claude read files outside the working dir without prompts.
 
@@ -41,8 +41,8 @@ Asks before: first publish in plan mode; any publish declaring capabilities; cha
 
 ## Availability
 
-- Plans: Pro, Max, Ultra, Team, Enterprise. claude.ai login only (no API key/gateway/cloud creds). Anthropic API only (not Bedrock/Vertex/Foundry). Not with CMEK, HIPAA, ZDR.
-- CLI v2.1.281+, desktop 1.13576.0+. Off by default in Agent SDK, GitHub Action, `claude -p`.
+- Plans: Pro, Max, Team, Enterprise. claude.ai login only (no API key/gateway/cloud creds). Anthropic API only (not Bedrock/Vertex/Foundry). Not with CMEK, HIPAA, ZDR.
+- CLI v2.1.183+, desktop 1.13576.0+. Off by default in Agent SDK, GitHub Action, MCP-server contexts, and when `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set.
 - Network allowlist: `*.claudeusercontent.com`, `claude.ai`, `api.anthropic.com`; optional Google Fonts; library CDNs listed in SKILL.md.
 
 ## Templates

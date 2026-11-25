@@ -1,6 +1,9 @@
 ---
 name: setup-large-codebase
 description: Sets up and runs Claude Code in a monorepo or large repo - where to launch, per-directory CLAUDE.md, claudeMdExcludes, Read deny rules, LSP plugins, worktree.sparsePaths, --add-dir, per-package skills. Use when the user says "monorepo", "large codebase", "huge repo", "too much context loaded", or "Claude reads generated/vendor files".
+metadata:
+  source: https://code.claude.com/docs/en/large-codebases.md
+  verified: 2026-11-25
 ---
 
 # Claude Code in monorepos and large codebases

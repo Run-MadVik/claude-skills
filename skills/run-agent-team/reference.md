@@ -21,7 +21,7 @@ Source: https://code.claude.com/docs/en/agent-teams (experimental, off by defaul
 Spawn prompt model, then the subagent definition's `model`, then `CLAUDE_CODE_SUBAGENT_MODEL`, then the lead's model. Fixed at spawn (`/model`, `/fast` don't apply to a teammate).
 
 ## Display
-- `teammateMode` in `~/.claude/settings.json`: `"auto"` (split panes in tmux/iTerm2, else in-process), `"tmux"`, `"iterm2"`. Per session: `claude --teammate-mode auto`.
+- `teammateMode` in `~/.claude/settings.json`: `"in-process"` (default), `"auto"` (split panes in tmux/iTerm2, else in-process), `"tmux"`, `"iterm2"`. Per session: `claude --teammate-mode auto`.
 - iTerm2 panes need the `it2` CLI and Settings > General > Magic > Enable Python API.
 
 ## In-process controls
@@ -32,7 +32,6 @@ Spawn prompt model, then the subagent definition's `model`, then `CLAUDE_CODE_SU
 | Esc | clear selection; in a transcript, interrupt that teammate's turn |
 | x | stop selected teammate |
 | Ctrl+T | toggle task list |
-| Shift+Tab | cycle viewed teammate's permission mode (plan mode = lead reviews its plan) |
 
 In a teammate view, `/compact`, `/clear`, `/rewind` act on the lead (with confirmation).
 

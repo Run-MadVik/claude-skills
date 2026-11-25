@@ -1,6 +1,9 @@
 ---
 name: claude-memory
 description: How to write CLAUDE.md, CLAUDE.local.md, AGENTS.md, .claude/rules/, and auto memory (MEMORY.md + topic files) so instructions load and get followed. Use in every session, whenever saving or recalling a memory, "remember this", editing CLAUDE.md or rules, or when instructions seem ignored.
+metadata:
+  source: https://code.claude.com/docs/en/memory.md
+  verified: 2026-11-25
 ---
 
 # Claude memory: instruction files and auto memory
@@ -8,7 +11,7 @@ description: How to write CLAUDE.md, CLAUDE.local.md, AGENTS.md, .claude/rules/,
 ## Top rules
 - Memory files are context, not enforcement. Anything that must always happen (before commit, after edit, block a path) goes in a hook or `permissions.deny`, not prose.
 - Concrete and verifiable beats vague: "Use 2-space indentation", "Run `npm test` before committing", "API handlers live in `src/api/handlers/`".
-- Each file under 200 lines. Headers + bullets, no dense paragraphs. No IMPORTANT/ALL CAPS.
+- Each file under 200 lines. Headers + bullets, no dense paragraphs. Emphasis ("IMPORTANT") only on a single rule that keeps getting skipped.
 - No contradictions across files: Claude picks one arbitrarily. Fix the conflict, don't add a louder rule.
 - "Remember X" -> auto memory. "Add this to CLAUDE.md" -> CLAUDE.md. Don't mix them up.
 - Never save what the repo already says (layout, architecture, deps, fixes in git history) or what CLAUDE.md already says.

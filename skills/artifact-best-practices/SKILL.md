@@ -2,6 +2,9 @@
 name: artifact-best-practices
 description: Rules and a review checklist for building better Claude Code artifacts (single-page HTML/MD published to claude.ai) - when to make one, CSP and size limits, live connector data, downloads, updating, sharing, token cost. Use when making, reviewing or fixing an artifact, dashboard page, PR walkthrough, "review this artifact", "why is my artifact broken/empty".
 argument-hint: "[artifact URL or .html/.md file to review]"
+metadata:
+  source: https://code.claude.com/docs/en/artifacts.md
+  verified: 2026-11-25
 ---
 
 # Artifact best practices
@@ -16,7 +19,7 @@ Complements the built-in `artifact-design` skill (load that for visual design). 
 ## Hard constraints (the page breaks if violated)
 
 - One self-contained page: `.html`, `.htm` or `.md`, UTF-8 (no `U+FFFD`), rendered size at most 16 MiB. No backend, no routes, no viewer auth.
-- Strict CSP. Allowed externally: Google Fonts, and scripts from cdnjs, unpkg, `cdn.tailwindcss.com`, `code.jquery.com`, and jsDelivr `/npm/` paths. Everything else (images, CSS, fonts, scripts) is blocked: inline CSS/JS, embed images as data URIs.
+- Strict CSP. Allowed externally: Google Fonts, and scripts from cdnjs, `cdn.tailwindcss.com`, `code.jquery.com`, and jsDelivr `/npm/` paths (unpkg is NOT allowed). Everything else (images, CSS, fonts, scripts) is blocked: inline CSS/JS, embed images as data URIs.
 - `fetch`/XHR/WebSocket reach only the page's own origin and Google Fonts. Live data must go through claude.ai connectors (runtime capability), never direct API calls.
 - Pages can't start downloads (`data:`/`blob:` links and `a.click()` are blocked). Use the downloads capability for CSV/PNG export.
 - Local MCP servers (`.mcp.json`) can feed data at build time only; the published page can call only the user's claude.ai connectors.
@@ -47,7 +50,7 @@ Complements the built-in `artifact-design` skill (load that for visual design). 
 3. Size: no large raster data URIs; well under 16 MiB.
 4. Answer is above the fold; no filler sections; data summarized, not dumped.
 5. Works in light and dark, readable at narrow width, semantic headings, alt text/labels on controls, sufficient contrast.
-6. Live sections: declared tool names exist on the connector; each has a fallback message; nothing sensitive shown when shared (calls run as the viewer, live-shared calls as the owner).
+6. Live sections: a connector-backed page can't be shared to a public link on any plan; declared tool names exist on the connector; each has a fallback message; nothing sensitive shown when shared (calls run as the viewer, live-shared calls as the owner).
 7. Interactivity justified; JS has no console errors for empty/missing data.
 8. Right medium: not something that should be a Claude Docs doc, a repo file, or terminal text.
 9. Updates go to the existing URL, not a new artifact.

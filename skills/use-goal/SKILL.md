@@ -2,6 +2,9 @@
 name: use-goal
 description: Writes strong /goal completion conditions and keeps Claude working across turns until one is met - drafting the condition, proving progress in the transcript, status/clear, failures, check-ins, headless runs. Use when the user says "/goal", "keep working until", "don't stop until tests pass", "run unattended until done", or a goal stalls or won't clear.
 argument-hint: "[task or draft condition]"
+metadata:
+  source: https://code.claude.com/docs/en/goal.md
+  verified: 2026-11-25
 ---
 
 # Working toward a /goal

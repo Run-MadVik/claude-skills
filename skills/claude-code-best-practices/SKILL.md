@@ -1,6 +1,9 @@
 ---
 name: claude-code-best-practices
 description: Claude Code working practices from the official best-practices guide - verify with a real check, specific prompts, lean CLAUDE.md, hooks for must-hold rules, cost and context control, steering, unattended runs. Use on any coding task in Claude Code, and when setting up CLAUDE.md, hooks, permissions, subagents, effort, or headless runs.
+metadata:
+  source: https://code.claude.com/docs/en/best-practices.md
+  verified: 2026-11-25
 ---
 
 # Claude Code best practices
@@ -18,7 +21,7 @@ description: Claude Code working practices from the official best-practices guid
 ## Instructions: deterministic vs not
 - Prompt, CLAUDE.md, skills = guidance Claude may judge inapplicable.
 - Hooks, `deny` rules, managed settings = enforced. Anything "always"/"never" with no exceptions goes there (e.g. never read `.env`, always format after edit, never touch `migrations/`).
-- Rule keeps getting missed in CLAUDE.md -> the file is too long or it belongs in a hook. Don't add IMPORTANT/ALL CAPS; it causes over-application.
+- Rule keeps getting missed in CLAUDE.md -> the file is too long or it belongs in a hook. Emphasis ("IMPORTANT") is fine on the one rule that keeps getting skipped; on many lines it stops working.
 - Keep the enforced set small; delete hooks that only encode preferences.
 
 ## Writing CLAUDE.md

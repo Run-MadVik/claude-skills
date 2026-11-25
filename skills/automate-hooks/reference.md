@@ -29,7 +29,6 @@ Shorter timeouts apply on some events: 30 s for UserPromptSubmit and Pre/PostMod
 | Setup | `init\|maintenance` | no | `--init`/`--maintenance` |
 | UserPromptSubmit | none | yes | stdout becomes context; can't rewrite the prompt |
 | UserPromptExpansion | command name | yes | slash command / MCP prompt |
-| PreSkillShellCommand | `Bash\|PowerShell` | yes | a skill's `` !`cmd` `` |
 | PreToolUse | tool name | yes | allow/deny/ask/defer, `updatedInput` |
 | PermissionRequest | tool name | via JSON only | exit 2 is not read |
 | PermissionDenied | tool name | no | `retry: true` |
@@ -65,7 +64,7 @@ Common to all events: `session_id`, `prompt_id`, `transcript_path`, `cwd`, `scra
 - Universal fields: `continue: false` + `stopReason` (halts Claude entirely), `systemMessage` (a warning shown to the user), `terminalSequence` (an OSC notify sequence).
 - Top-level `decision: "block"` + `reason`: UserPromptSubmit, PostToolUse(+Failure), PostToolBatch, Stop, SubagentStop, ConfigChange, PreCompact, Task*, TeammateIdle.
 - `hookSpecificOutput` (always include `hookEventName`):
-  - PreToolUse: `permissionDecision` (precedence deny > defer > ask > allow), `permissionDecisionReason`, `updatedInput` (replaces the whole input), `additionalContext`
+  - PreToolUse: `permissionDecision` (precedence deny > defer > ask > allow; `defer` only works with `-p`), `permissionDecisionReason`, `updatedInput` (replaces the whole input), `additionalContext`
   - PermissionRequest: `decision: {behavior: allow|deny, updatedInput, updatedPermissions, message, interrupt}`
   - PostToolUse: `additionalContext`, `updatedToolOutput`
   - UserPromptSubmit: `additionalContext`, `sessionTitle`, `suppressOriginalPrompt`

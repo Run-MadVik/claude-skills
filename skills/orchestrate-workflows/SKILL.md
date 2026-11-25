@@ -1,6 +1,9 @@
 ---
 name: orchestrate-workflows
 description: Plans and runs Claude Code dynamic workflows (JS scripts that fan out many subagents) - when to use one vs subagents/agent teams, ultracode, script patterns, cost, resume, /workflows. Use when the user says "use a workflow", "ultracode", "fan out agents", "orchestrate subagents", or plans a codebase-wide sweep, big migration, or cross-checked research.
+metadata:
+  source: https://code.claude.com/docs/en/workflows.md
+  verified: 2026-11-25
 ---
 
 # Orchestrate agents with workflows
@@ -9,7 +12,7 @@ description: Plans and runs Claude Code dynamic workflows (JS scripts that fan o
 - **Run only on explicit opt-in:** the `ultracode` keyword, ultracode mode on, the user's own words ("use a workflow", "fan out agents"), a skill/command that says to, or a named saved workflow. Otherwise describe the workflow, estimate agents/cost, and ask. Tell them `ultracode` skips the ask next time.
 - **Load `/workflow-authoring` before writing any script.** It holds the full script API; don't guess option names.
 - **Pilot first:** run one directory / one narrow question, check per-agent tokens in `/workflows`, then scale.
-- **Respect the size guideline** (`workflowSizeGuideline`: small under 5, medium under 10 (default), large under 50 agents). It is advice, not a cap; exceed it only when the user asks.
+- **Respect the size guideline** (`workflowSizeGuideline`: small under 5, medium under 10 (default; small on Pro), large under 50 agents). It is advice, not a cap; exceed it only when the user asks.
 - **Pre-approve the tools agents need** (allow rules) before a long run, or it stalls on permission prompts.
 - No mid-run user input. Need sign-off between stages? Use separate workflows.
 

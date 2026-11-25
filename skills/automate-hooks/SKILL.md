@@ -1,16 +1,19 @@
 ---
 name: automate-hooks
 description: Designs, writes, tests and debugs Claude Code hooks (settings.json PreToolUse/PostToolUse/Stop/SessionStart/Notification etc.) - picking the event, matcher, exit code vs JSON output. Use when the user says "add a hook", "every time Claude edits", "block Claude from", "auto-format", "notify me when", or a hook doesn't fire.
+metadata:
+  source: https://code.claude.com/docs/en/hooks.md
+  verified: 2026-11-25
 ---
 
 # Automate with hooks
 
 ## Rules that bite
-- **Exit 2 blocks; exit 1 does not.** Any non-0/2 exit is a non-blocking error and the action proceeds. For fail-closed policy add `"onFailure": "block"` (timeouts and crashes otherwise let the call through).
+- **Exit 2 blocks; exit 1 does not.** Any non-0/2 exit is a non-blocking error and the action proceeds. For fail-closed policy add `"onFailure": "block"` (v2.1.295+; timeouts and crashes otherwise let the call through). It is not applied to Stop, SubagentStop, TaskCompleted, TeammateIdle, or async hooks.
 - Use **either** exit codes (stderr = reason) **or** exit 0 + one JSON object on stdout. Never both.
 - Decision fields (`permissionDecision`, `additionalContext`, `updatedInput`) go under `hookSpecificOutput` with `hookEventName`. At top level they are silently ignored.
 - Stdout counts as JSON only if it is exactly one object. Build it with `jq -nc --arg`, never string concat. A shell profile `echo` (Git Bash / `BASH_ENV`) silently breaks it: guard with `if [[ $- == *i* ]]`.
-- `if` (e.g. `"Bash(git *)"`) only works on PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied, PreSkillShellCommand. On any other event the hook **never runs**.
+- `if` (e.g. `"Bash(git *)"`) only works on PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied. On any other event the hook **never runs**.
 - Matchers are case-sensitive. Letters/digits/`_ - , |` and spaces = exact list (`Edit|Write`); anything else = unanchored regex. MCP: `mcp__server__.*` (bare `mcp__server` matches nothing).
 - Stop/SubagentStop hooks that block must check `stop_hook_active` and exit 0 when true. Hard cap: 8 consecutive blocks.
 - PostToolUse can't undo; the tool already ran. Use PreToolUse to prevent.
@@ -29,7 +32,7 @@ description: Designs, writes, tests and debugs Claude Code hooks (settings.json 
    - Desktop ping: `Notification` (`permission_prompt|idle_prompt`)
    - Auto-answer a permission dialog: `PermissionRequest`
    - Validate or augment the prompt: `UserPromptSubmit`
-3. **Pick the scope**: `~/.claude/settings.json` (just me, all projects), `.claude/settings.json` (team, committed), `.claude/settings.local.json` (me, this repo), or skill/subagent frontmatter `hooks:` (only while active). Read the file first and merge into its existing `hooks` object. Never overwrite it.
+3. **Pick the scope**: `~/.claude/settings.json` (just me, all projects), `.claude/settings.json` (team, committed), `.claude/settings.local.json` (me, this repo), or skill/subagent frontmatter `hooks:` (only while active). Read the file first and merge into its existing `hooks` object. Never overwrite it. (The bundled `/update-config` skill does this edit for simple cases.)
 4. **Write the handler.**
    - One-liners inline. Anything with a branch goes in `.claude/hooks/<name>.sh`, then `chmod +x`.
    - Reference it via `"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/x.sh"`, or exec form `"command": "bash", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/x.sh"]`.
