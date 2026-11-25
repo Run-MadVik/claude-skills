@@ -4,7 +4,7 @@ description: Pytest conventions and anti-false-green rules for Python tests - la
 paths: ["**/test_*.py", "**/*_test.py", "**/conftest.py"]
 metadata:
   source: https://github.com/wdm0006/python-skills/tree/main/skills/python/testing-strategy
-  also: https://github.com/honnibal/claude-skills https://google.github.io/styleguide/pyguide.html
+  also: https://github.com/honnibal/claude-skills https://google.github.io/styleguide/pyguide.html https://docs.python.org/3/library/unittest.mock.html https://docs.pytest.org/en/stable/how-to/mark.html
   verified: 2026-11-25
 ---
 
@@ -42,6 +42,13 @@ metadata:
 - For parsers, serializers and invariants, add `@given` tests. Round-trip properties (`loads(dumps(x)) == x`) catch the most bugs.
 - Keep strategies in `tests/strategies.py`. Build constraints into the strategy rather than using `assume()` or `.filter()`.
 - Register domain types with `st.register_type_strategy`.
+
+## Mocking traps
+- Patch where the name is **looked up**, not where it's defined. If `app/svc.py` does `from requests import get`, patch `app.svc.get`, not `requests.get`. Patching the wrong one leaves the real call in place, so the test silently hits the network.
+- Use `patch(..., autospec=True)` (or `create_autospec`) so a mock rejects wrong signatures and nonexistent methods. A bare `MagicMock` accepts any call, and the test stays green after an API rename.
+- `patch()` substitutes an `AsyncMock` for an `async def` target automatically. A hand-built `Mock()`/`MagicMock()` passed as `new=` for something that's awaited isn't awaitable. Use `AsyncMock(return_value=...)`.
+- Set `strict_markers = true` (or `--strict-markers`) and register every mark. Otherwise a typo like `@pytest.mark.slwo` only warns, and `-m slow` silently skips the test.
+- Framework specifics: `/kit:django` (django_db, on_commit, query counts, factory_boy) and `/kit:fastapi` (ASGITransport, lifespan, dependency_overrides).
 
 ## Coverage
 - `uv run pytest --cov --cov-report=term-missing`. Branch coverage is on. The gate is `fail_under = 85`.
