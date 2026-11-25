@@ -1,0 +1,59 @@
+# Merge into the project's pyproject.toml. Don't overwrite existing sections.
+# Ruff takes target-version from [project].requires-python, so don't set it here.
+
+[dependency-groups]
+dev = ["ruff==0.17.6", "pyright", "pytest", "pytest-cov", "pytest-socket"]
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N", "D", "UP", "B", "C4", "SIM", "RET", "PTH",
+  "PL", "RUF", "S", "T20", "LOG", "G", "PT", "TID", "BLE", "FBT", "DTZ",
+]
+# PLW1514 (open() without encoding) is a preview rule: add it only with preview = true.
+# Ruff's formatter docs list these as conflicting with `ruff format`.
+ignore = [
+  "W191", "E111", "E114", "E117", "D206", "D300", "COM812", "COM819",
+  "ISC002", "Q000", "Q001", "Q002", "Q003", "Q004",
+  "D107",     # document the class itself, not __init__ (Google)
+  "PLR2004",  # magic-value comparison: too noisy
+]
+# Default regex lets `_foo` names dodge F811 redefinition checks.
+dummy-variable-rgx = "^_$"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "PLR2004", "FBT"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"   # Google bans relative imports
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pyright]
+typeCheckingMode = "strict"    # "standard" for an existing untyped codebase
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+  "-ra", "--strict-markers", "--strict-config",
+  "--import-mode=importlib", "--disable-socket",
+]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
