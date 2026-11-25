@@ -74,6 +74,9 @@ def lint_skill(d: pathlib.Path):
         warns.append(f"name '{name}' differs from folder '{d.name}'")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
         warns.append(f"name '{name}' is not lowercase-hyphenated")
+    # Characters Claude Code refuses in a name (skills.md): the name won't show or invoke.
+    if re.search(r"[<>\x00-\x1f\x7f​-‏‪-‮⁦-⁩-]|\s\s|^\s|\s$|[^\S ]", name):
+        errs.append(f"name '{name}' has characters Claude Code refuses (<, >, control, zero-width, bidi, odd blanks)")
     if name.lower() in RESERVED or name.startswith("anthropic-skills"):
         errs.append(f"name '{name}' is reserved and will not load")
     for k in fm:

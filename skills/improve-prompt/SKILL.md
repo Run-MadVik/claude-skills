@@ -3,6 +3,9 @@ name: improve-prompt
 description: Rewrites a prompt for Claude Code using the official prompt-library patterns (outcome, self-check, reference, target, artifact, format). Manual only - run /improve-prompt with the prompt when you say "improve my prompt", "how should I phrase this", "rewrite this prompt".
 disable-model-invocation: true
 argument-hint: "[prompt to improve]"
+metadata:
+  source: https://code.claude.com/docs/en/prompt-library.md
+  verified: 2026-11-25
 ---
 
 # Improve prompt
