@@ -1,0 +1,10 @@
+{
+  "name": "kit",
+  "displayName": "Kit",
+  "description": "Personal Claude Code kit: Python/Django/FastAPI/Node backend and agentic-engineering skills, review agents, safety and quality hooks.",
+  "author": {
+    "name": "Run-MadVik"
+  },
+  "repository": "https://github.com/Run-MadVik/claude-skills",
+  "license": "Apache-2.0"
+}

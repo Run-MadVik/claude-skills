@@ -1,0 +1,7 @@
+{
+  "name": "run-madvik",
+  "owner": { "name": "Run-MadVik" },
+  "plugins": [
+    { "name": "kit", "source": "./", "description": "Personal Claude Code kit: backend + agentic skills, review agents, hooks." }
+  ]
+}

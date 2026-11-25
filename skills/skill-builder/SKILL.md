@@ -11,9 +11,9 @@ metadata:
 
 Request: $ARGUMENTS
 
-Skills repo: `/Users/vikhyatgupta/Claude Skills/skills/<skill-name>/`. Always write new skills there, never directly into `~/.claude/skills/`. `install.sh` symlinks them into place.
+Skills repo = the kit plugin, loaded in place from `${CLAUDE_PLUGIN_ROOT}` (the git repo). Write new skills to `${CLAUDE_PLUGIN_ROOT}/skills/<skill-name>/`, never into `~/.claude/skills/`. They are invoked as `/kit:<skill-name>`. Agents go in `${CLAUDE_PLUGIN_ROOT}/agents/`, hooks in `${CLAUDE_PLUGIN_ROOT}/hooks/hooks.json`.
 
-Existing skills: !`ls "/Users/vikhyatgupta/Claude Skills/skills" || true`
+Existing skills: !`ls "${CLAUDE_PLUGIN_ROOT}/skills" || true`
 
 For full frontmatter fields, substitutions and limits, read [reference.md](reference.md) before writing frontmatter beyond `name`/`description`.
 
@@ -38,10 +38,10 @@ For full frontmatter fields, substitutions and limits, read [reference.md](refer
    - If a rule must *always* hold, tell the user it belongs in a hook, not a skill.
    - Add `metadata: {source: <doc URL>, verified: <YYYY-MM-DD>}` so stale facts are visible later.
    - Only include what Claude can't know: exact names, limits, version gates, footguns. Cut generic advice.
-6. **Write files** to `/Users/vikhyatgupta/Claude Skills/skills/<name>/`.
-7. **Install:** run `"/Users/vikhyatgupta/Claude Skills/install.sh"`. If the skill doesn't show up, tell the user to run `/reload-skills`.
+6. **Write files** to `${CLAUDE_PLUGIN_ROOT}/skills/<name>/`.
+7. **Load:** no install step for a new skill in the kit plugin; tell the user to run `/reload-plugins`. Only a fresh machine needs `install.sh`.
 8. **Self-review** before reporting:
-   - `python3 "/Users/vikhyatgupta/Claude Skills/scripts/lint-skills.py" "/Users/vikhyatgupta/Claude Skills/skills/<name>"` exits 0.
+   - `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint-skills.py" "${CLAUDE_PLUGIN_ROOT}/skills/<name>"` exits 0.
    - The frontmatter starts on line 1 and the YAML is valid. Quote values that contain `: `, `#`, or start with `[`.
    - Would the description trigger on 3 realistic user phrasings and stay quiet on 2 near-misses? Rewrite it if not.
    - The body has no filler, no duplicated reference material, and every linked file exists.
