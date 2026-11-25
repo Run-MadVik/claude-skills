@@ -50,3 +50,12 @@ Base dir: project rules = dir containing `.claude`; user rules = session's prima
 - `/doctor prompt-audit [path]`: find stale/conflicting instructions (v2.1.283+). `/doctor`: proposes CLAUDE.md trims.
 - `/init` (`CLAUDE_CODE_NEW_INIT=1` for interactive multi-phase).
 - Compaction: root CLAUDE.md re-read from disk; nested and path rules reload on demand.
+
+## Compaction
+- Re-injected: system prompt, output style, project-root CLAUDE.md, unscoped rules, auto memory, plan-mode plan, a fresh git status. The skill listing (descriptions) does not reload.
+- Re-read: up to 5 most recently modified files you touched; files over 5k tokens come back as a path only.
+- Invoked skill bodies: 5k tokens each, 25k total, oldest dropped first.
+- Summarized away: path-scoped rules (`paths:`) and nested CLAUDE.md (they reload only when a matching file is read again), earlier hook output, everything else said.
+- Background commands and subagents keep running; Claude is reminded which ones.
+- So: a rule that must persist goes in root CLAUDE.md or an unscoped rule; context that must come back after compaction goes in a SessionStart hook with matcher `compact`.
+- Before compaction on a long task, write the current plan/state to a file so it can be re-read.

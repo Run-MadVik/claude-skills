@@ -1,6 +1,7 @@
 ---
 name: run-agent-team
-description: Plans, launches, steers and shuts down Claude Code agent teams (a lead session plus teammate sessions sharing a task list and messaging each other). Use when the user says "agent team", "spawn teammates", "parallel Claude sessions", "have agents debate/review", or wants several sessions coordinated on one task.
+description: Plans, launches, steers and shuts down Claude Code agent teams (a lead plus teammate sessions sharing a task list and messages). Use when the user says "agent team", "spawn teammates", "parallel Claude sessions", "have agents debate/review", or wants several sessions on one task.
+disable-model-invocation: true
 argument-hint: "[task to split across teammates]"
 metadata:
   source: https://code.claude.com/docs/en/agent-teams.md

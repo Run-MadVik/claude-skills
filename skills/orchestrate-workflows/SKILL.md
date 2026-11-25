@@ -1,6 +1,6 @@
 ---
 name: orchestrate-workflows
-description: Plans and runs Claude Code dynamic workflows (JS scripts that fan out many subagents) - when to use one vs subagents/agent teams, ultracode, script patterns, cost, resume, /workflows. Use when the user says "use a workflow", "ultracode", "fan out agents", "orchestrate subagents", or plans a codebase-wide sweep, big migration, or cross-checked research.
+description: Plans and runs Claude Code dynamic workflows (JS scripts fanning out subagents): workflow vs subagents/teams, ultracode, script patterns, cost, resume. Use when the user says "use a workflow", "ultracode", "fan out agents", "orchestrate subagents", or plans a codebase-wide sweep or big migration.
 metadata:
   source: https://code.claude.com/docs/en/workflows.md
   verified: 2026-11-25

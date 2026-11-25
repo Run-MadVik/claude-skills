@@ -1,6 +1,6 @@
 ---
 name: artifact-best-practices
-description: Rules and a review checklist for building better Claude Code artifacts (single-page HTML/MD published to claude.ai) - when to make one, CSP and size limits, live connector data, downloads, updating, sharing, token cost. Use when making, reviewing or fixing an artifact, dashboard page, PR walkthrough, "review this artifact", "why is my artifact broken/empty".
+description: Rules and review checklist for Claude Code artifacts (HTML/MD on claude.ai): when to make one, CSP, size limits, live connector data, downloads, sharing. Use when making, reviewing or fixing an artifact, dashboard page or PR walkthrough, "review this artifact", "why is my artifact broken/empty".
 argument-hint: "[artifact URL or .html/.md file to review]"
 metadata:
   source: https://code.claude.com/docs/en/artifacts.md

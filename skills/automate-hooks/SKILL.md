@@ -1,6 +1,6 @@
 ---
 name: automate-hooks
-description: Designs, writes, tests and debugs Claude Code hooks (settings.json PreToolUse/PostToolUse/Stop/SessionStart/Notification etc.) - picking the event, matcher, exit code vs JSON output. Use when the user says "add a hook", "every time Claude edits", "block Claude from", "auto-format", "notify me when", or a hook doesn't fire.
+description: Designs, writes, tests and debugs Claude Code hooks (PreToolUse, PostToolUse, Stop, SessionStart, etc.): event, matcher, exit code vs JSON. Use when the user says "add a hook", "every time Claude edits", "block Claude from", "auto-format", "notify me when", or a hook doesn't fire.
 metadata:
   source: https://code.claude.com/docs/en/hooks.md
   verified: 2026-11-25

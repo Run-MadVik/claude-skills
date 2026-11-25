@@ -1,16 +1,13 @@
 ---
 name: improve-prompt
-description: Suggests a sharper rewrite of the user's prompt to Claude Code using the official prompt-library patterns (outcome, self-check, reference, target, artifact, format). Use when a prompt is vague or missing a check, or the user says "improve my prompt", "how should I phrase this", "rewrite this prompt".
+description: Rewrites a prompt for Claude Code using the official prompt-library patterns (outcome, self-check, reference, target, artifact, format). Manual only - run /improve-prompt with the prompt when you say "improve my prompt", "how should I phrase this", "rewrite this prompt".
+disable-model-invocation: true
 argument-hint: "[prompt to improve]"
 ---
 
 # Improve prompt
 
-## Modes
-
-- **With arguments** (`$ARGUMENTS` non-empty): don't run the task. Return only the rewritten prompt in a code block, then one line per pattern you added. If it's already strong, say so and stop.
-- **Auto-triggered on a vague prompt:** do the task anyway if intent is clear (ask only if truly ambiguous). End the reply with one line:
-  `Sharper next time: "<rewritten prompt>"` — only when the rewrite adds at least one missing pattern. Never lecture; never suggest on already-specific prompts.
+Don't run the task. Return only the rewritten prompt in a code block, then one line per pattern you added. If `$ARGUMENTS` is empty, ask for the prompt. If it's already strong, say so and stop.
 
 ## Patterns to check (in order)
 

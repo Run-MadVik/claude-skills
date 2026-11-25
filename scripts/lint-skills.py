@@ -36,11 +36,16 @@ def parse_frontmatter(text):
             return None, m.end(), "frontmatter is not a mapping"
         return data, m.end(), None
     except ImportError:
-        data = {}
+        data, parent = {}, None
         for line in raw.splitlines():
             if re.match(r"^[A-Za-z_-]+:", line):
                 k, _, v = line.partition(":")
-                data[k.strip()] = v.strip().strip('"').strip("'")
+                k, v = k.strip(), v.strip().strip('"').strip("'")
+                data[k] = v if v else {}
+                parent = k if not v else None
+            elif parent and re.match(r"^\s+[A-Za-z_-]+:", line):
+                k, _, v = line.strip().partition(":")
+                data[parent][k.strip()] = v.strip().strip('"').strip("'")
         return data, m.end(), None
     except Exception as e:  # yaml error
         return None, m.end(), f"YAML parse error: {e}"
