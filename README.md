@@ -1,43 +1,134 @@
-# Claude Skills
+# kit
 
-Personal [Claude Code](https://code.claude.com) skills. Each `skills/<name>/` holds a `SKILL.md` (plus optional bundled files) and is symlinked into `~/.claude/skills/`.
+A [Claude Code](https://code.claude.com) plugin: backend (Python, Django, FastAPI, Node, MySQL, Redis) and agentic-engineering skills, review and builder subagents, workflow commands, and safety/quality hooks.
+
+This repo is both the `kit` plugin and the `run-madvik` marketplace that lists it.
 
 ## Install
 
+In Claude Code:
+
+```
+/plugin marketplace add Run-MadVik/claude-skills
+/plugin install kit@run-madvik
+```
+
+Or from a shell:
+
+```sh
+claude plugin marketplace add Run-MadVik/claude-skills
+claude plugin install kit@run-madvik
+```
+
+Run `/reload-plugins` in any open session. Skills are namespaced: invoke them as `/kit:<skill>` (for example `/kit:review`), and subagents appear as `kit:<agent>`.
+
+### Optional: path-scoped rules
+
+Plugins can't ship rules, so `rules/*.md` (Python and TypeScript conventions) are installed separately. They symlink into `~/.claude/rules/kit-*.md`:
+
 ```sh
 git clone https://github.com/Run-MadVik/claude-skills.git
-cd claude-skills
-./install.sh
+claude-skills/scripts/install-rules.sh
 ```
 
-Then run `/reload-skills` in any open Claude Code session. `install.sh` lints first, skips reserved names, and prunes links to deleted skills.
+### Team install
 
-## Skills
+Commit this to a project's `.claude/settings.json` so collaborators are prompted to add the marketplace when they trust the folder:
 
-| Skill | What it does |
-|---|---|
-| `artifact-best-practices` | Rules and review checklist for Claude Code artifacts |
-| `automate-hooks` | Design, write, test and debug Claude Code hooks |
-| `browse-obscura` | Read, screenshot and scrape pages with the Obscura headless browser |
-| `claude-memory` | Write and fix CLAUDE.md, AGENTS.md and `.claude/rules/` |
-| `create-subagent` | Write custom subagent definitions (`.claude/agents/*.md`) |
-| `improve-prompt` | Rewrite a prompt using the official prompt-library patterns |
-| `orchestrate-workflows` | Plan and run dynamic multi-agent workflows |
-| `run-agent-team` | Launch and steer agent teams |
-| `run-headless` | Run Claude Code with `claude -p` and in GitHub Actions |
-| `setup-large-codebase` | Configure Claude Code for monorepos and large repos |
-| `setup-mcp` | Add, configure and debug MCP servers |
-| `setup-permissions` | Permission rules, modes and the Bash sandbox |
-| `skill-builder` | Create or improve skills in this repo |
-| `use-goal` | Write `/goal` completion conditions |
-| `use-worktrees` | Parallel sessions in isolated git worktrees |
+```json
+{
+  "extraKnownMarketplaces": {
+    "run-madvik": {
+      "source": { "source": "github", "repo": "Run-MadVik/claude-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "kit@run-madvik": true
+  }
+}
+```
 
-## Lint
+### Update and uninstall
 
 ```sh
-python3 scripts/lint-skills.py skills          # all
-python3 scripts/lint-skills.py skills/<name>   # one
+claude plugin marketplace update run-madvik
+claude plugin update kit@run-madvik
+claude plugin uninstall kit@run-madvik
 ```
+
+Auto-update is off by default for third-party marketplaces; turn it on in `/plugin` → **Marketplaces**.
+
+## What's inside
+
+### Workflow commands
+
+| Command | What it does |
+|---|---|
+| `/kit:plan` | Plan via the `planner` subagent, wait for approval |
+| `/kit:feature` | Write a plan file, stop for approval, then implement |
+| `/kit:tdd` | Strict red-green-refactor via `tdd-guide` |
+| `/kit:review` | Route a diff to stack-specific reviewer subagents in parallel |
+| `/kit:verify` | Stack-detected lint, format, types, tests, migration checks |
+| `/kit:build-fix` | Run the build and hand errors to `build-error-resolver` |
+| `/kit:test-coverage` | Find uncovered changed lines and write tests for them |
+| `/kit:council` | Skeptic, Pragmatist and Critic subagents debate a decision |
+| `/kit:santa-method` | Two independent `agent-evaluator` grades of one output |
+| `/kit:self-evaluation` | Score your own deliverable with cited evidence |
+| `/kit:harness-audit` | Audit a repo's Claude Code setup |
+| `/kit:learn` | Turn a session's lesson into a draft skill or rule |
+| `/kit:skill-stocktake` | Find overlapping or stale skills |
+
+### Backend skills
+
+`python-style`, `python-testing`, `python-tooling`, `django`, `fastapi`, `node-backend`, `mysql`, `redis`, `airflow-celery`, `docker`, `api-design`, `backend-security`, `resilience`
+
+### Agentic-engineering skills
+
+`agent-architecture-audit`, `agent-debugging`, `agent-harness-construction`, `agent-security`, `eval-harness`, `llm-cost-caching`, `loop-design-check`, `mcp-server-python`, `rag-build`, `structured-extraction`
+
+### Claude Code skills
+
+`artifact-best-practices`, `automate-hooks`, `browse-obscura`, `claude-memory`, `create-subagent`, `improve-prompt`, `orchestrate-workflows`, `run-agent-team`, `run-headless`, `setup-large-codebase`, `setup-mcp`, `setup-permissions`, `skill-builder`, `use-goal`, `use-worktrees`
+
+### Subagents
+
+Reviewers: `python-reviewer`, `django-reviewer`, `fastapi-reviewer`, `typescript-reviewer`, `database-reviewer`, `security-reviewer`, `silent-failure-hunter`, `pr-test-analyzer`, `type-design-analyzer`, `rag-pipeline-reviewer`, `commit-reviewer`
+
+Builders and helpers: `planner`, `architect`, `tdd-guide`, `build-error-resolver`, `agent-evaluator`, `harness-optimizer`, `loop-operator`
+
+### Hooks
+
+All hooks are Python stdlib and fail open.
+
+| Id | Event | What it does |
+|---|---|---|
+| `destructive` | PreToolUse Bash | Denies irreversible commands (`rm -r` outside the project, `DROP TABLE`, force-push to main) |
+| `push` | PreToolUse Bash | Sends every `git push` to your permission prompt |
+| `devserver` | PreToolUse Bash | Denies foreground dev servers that would hang the call |
+| `commit-hygiene` | PreToolUse Bash | Warns on debug leftovers and non-Conventional-Commit messages |
+| `secrets` | PreToolUse Read/Grep/Edit/Write/Bash | Keeps `.env` files and live credentials out of context and commits |
+| `docsprawl` | PreToolUse Write | Nudges against creating stray docs files |
+| `ruff` | PostToolUse Edit/Write | Runs the project's own ruff format + fix |
+| `jsfmt` | PostToolUse Edit/Write | Runs the project's own prettier/eslint from `node_modules/.bin` |
+| `notify` | Stop, Notification | macOS desktop notification (no-op elsewhere) |
+
+Turn hooks off per shell with `KIT_HOOKS_OFF`, a comma-separated list of ids, or `all`:
+
+```sh
+export KIT_HOOKS_OFF=notify,jsfmt
+```
+
+## Development
+
+Clone and run `./install.sh`. It lints, registers the clone as a local marketplace, installs `kit` from it (loaded in place, so edits apply on `/reload-plugins`), and links the rules.
+
+```sh
+python3 scripts/lint-skills.py skills      # lint skills
+python3 -m unittest discover -s tests      # hook tests
+claude plugin validate .                   # validate manifests
+```
+
+For a one-off session without installing: `claude --plugin-dir .`
 
 ## License
 

@@ -1,7 +1,14 @@
 {
   "name": "run-madvik",
-  "owner": { "name": "Run-MadVik" },
+  "owner": {
+    "name": "Run-MadVik"
+  },
+  "description": "Run-MadVik's Claude Code plugins.",
   "plugins": [
-    { "name": "kit", "source": "./", "description": "Personal Claude Code kit: backend + agentic skills, review agents, hooks." }
+    {
+      "name": "kit",
+      "source": "./",
+      "description": "Personal Claude Code kit: backend + agentic skills, review agents, hooks."
+    }
   ]
 }
